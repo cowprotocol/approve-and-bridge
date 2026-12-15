@@ -37,8 +37,9 @@ jobs:
 
       - name: Run Forge tests
         env:
-          # The default public dRPC endpoint rate-limits the Base fork tests.
-          BASE_ARCHIVE_NODE_URL: https://mainnet.base.org
+          BASE_ARCHIVE_NODE_URL: ${{ secrets.BASE_ARCHIVE_NODE_URL }}
         run: |
+          # Let ForkedRpc use its default when GitHub withholds the secret on forks.
+          if [[ -z "$BASE_ARCHIVE_NODE_URL" ]]; then unset BASE_ARCHIVE_NODE_URL; fi
           forge test -vvv
         id: test
