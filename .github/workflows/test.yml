@@ -36,6 +36,9 @@ jobs:
         id: build
 
       - name: Run Forge tests
+        env:
+          # The default public dRPC endpoint rate-limits the Base fork tests.
+          BASE_ARCHIVE_NODE_URL: https://mainnet.base.org
         run: |
           forge test -vvv
         id: test
