@@ -36,6 +36,10 @@ jobs:
         id: build
 
       - name: Run Forge tests
+        env:
+          BASE_ARCHIVE_NODE_URL: ${{ secrets.BASE_ARCHIVE_NODE_URL }}
         run: |
+          # Let ForkedRpc use its default when GitHub withholds the secret on forks.
+          if [[ -z "$BASE_ARCHIVE_NODE_URL" ]]; then unset BASE_ARCHIVE_NODE_URL; fi
           forge test -vvv
         id: test
